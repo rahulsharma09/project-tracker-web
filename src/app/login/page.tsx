@@ -18,6 +18,7 @@ import { get, post } from "@/actions/common";
 import { toast } from "sonner";
 import api from "@/config/axios";
 import { useRouter } from "next/navigation";
+import Cookies from "universal-cookie";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -27,12 +28,17 @@ export default function LoginForm() {
     password: "",
   });
   const router = useRouter();
+  const cookies = new Cookies();
 
   const handleSubmit = async (e: React.FormEvent) => {
     try {
       e.preventDefault();
       setIsLoading(true);
-      await api.post(LOGIN, formData);
+      const response: any = await api.post(LOGIN, formData);
+      console.log("response - ", response, response.data);
+      if (response.data.data.access_token) {
+        cookies.set("access_token", response.data.data.access_token);
+      }
       router.push("/");
       toast.success("Login Successful");
       setIsLoading(false);

@@ -1,12 +1,14 @@
 import axios, { AxiosRequestConfig } from "axios";
+import Cookies from "universal-cookie";
+
+const cookies = new Cookies();
 
 // Detect if running on server
 const isServer = typeof window === "undefined";
 
 // Create Axios instance
 const api = axios.create({
-  baseURL: "http://localhost:5000",
-  withCredentials: true,
+  baseURL: process.env.NEXT_PUBLIC_BASE_URL,
 });
 
 // Request interceptor
@@ -19,9 +21,10 @@ api.interceptors.request.use(async (config: any) => {
       config.headers = { ...config.headers, Authorization: `Bearer ${token}` };
     }
   } else {
-    // ✅ Client-side: cookie is HttpOnly → don't manually fetch it
-    // Browser attaches it automatically when withCredentials: true
-    // So no need for localStorage here
+    const token = cookies.get("access_token");
+    if (token) {
+      config.headers = { ...config.headers, Authorization: `Bearer ${token}` };
+    }
   }
 
   return config;
@@ -31,6 +34,7 @@ api.interceptors.request.use(async (config: any) => {
 api.interceptors.response.use(
   (res) => res,
   (error) => {
+    console.log("error - ", error);
     if (error.response?.status == 401) {
       if (typeof window !== "undefined") {
         window.location.href = "/login";

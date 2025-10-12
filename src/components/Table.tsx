@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Task } from "@/constants/types";
 import moment from "moment";
 import { Button } from "./ui/button";
@@ -16,6 +16,7 @@ import { TASK_DETAILS, TASKS } from "@/constants/API_Endpoints";
 import { get } from "@/actions/common";
 import { uid } from "@/lib/utils";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import Filters from "./Filters";
 
 const DataTable = dynamic(() => import("react-data-table-component"), {
   ssr: false,
@@ -28,8 +29,8 @@ const Table = ({ tasks, users }: any) => {
   const projectName = searchParams.get("project_name");
   const [status, setStatus] = useState<number>();
   const [createTask, setCreateTask] = useState(false);
-  const [openDetails, setOpenDetails] = useState(false);
-  const [taskDetails, setTaskDetails] = useState(null);
+  const [openFilters, setOpenFilters] = useState(false);
+  const [taskData, setTaskData] = useState(null);
 
   const handleTicketDetails = async (id: number) => {
     try {
@@ -197,16 +198,35 @@ const Table = ({ tasks, users }: any) => {
       ),
     },
   ];
+
   return (
     <>
-      <Button
-        className="bg-blue-800 hover:bg-blue-900 ml-auto flex"
-        onClick={() => setCreateTask(true)}
-      >
-        Create Task
-      </Button>
-      <DataTable columns={columns} data={tasks} pagination />
+      <div className="flex justify-end gap-4 mb-4">
+        <Button
+          className="bg-white hover:bg-gray-300 hover:cursor-pointer"
+          onClick={() => setOpenFilters(true)}
+        >
+          Filters
+        </Button>
+        <Button
+          className="bg-white hover:bg-gray-300 hover:cursor-pointer"
+          onClick={() => setCreateTask(true)}
+        >
+          Create Task
+        </Button>
+      </div>
+      <DataTable
+        columns={columns}
+        data={taskData ? taskData : tasks}
+        pagination
+      />
       <CreateTask open={createTask} setOpen={setCreateTask} users={users} />
+      <Filters
+        open={openFilters}
+        setOpen={setOpenFilters}
+        users={users}
+        setTaskData={setTaskData}
+      />
     </>
   );
 };

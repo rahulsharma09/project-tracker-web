@@ -3,9 +3,8 @@
 
 import { queryGet, queryPatch, queryPost, queryDelete } from "./api";
 
-
-export async function get<T>(url: string): Promise<T> {
-  return await queryGet(url);
+export async function get<T>(url: string, params?: object): Promise<T> {
+  return await queryGet(url, params);
 }
 
 export async function post(url: string, body: object) {
@@ -19,7 +18,6 @@ export async function patch(url: string, body: object) {
 export async function remove(url: string) {
   return await queryDelete(url);
 }
-
 
 // export async function updateTask(url:string, taskId: string, data: any) {
 //   try {

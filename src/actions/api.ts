@@ -2,8 +2,13 @@
 import api from "@/config/axios";
 
 // GET
-export async function queryGet<T>(url: string): Promise<T> {
-  const response = await api.get<T>(url, { withCredentials: true });
+export async function queryGet<T>(url: string, params?: object): Promise<T> {
+  const config = { params, withCredentials: true };
+  const finalUrl = api.getUri({ url, ...config }); // ✅ Build full URL
+
+  console.log("Final URL →", finalUrl);
+
+  const response = await api.get<T>(url, config);
   return response.data;
 }
 

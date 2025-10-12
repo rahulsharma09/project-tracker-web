@@ -28,7 +28,7 @@ const ProjectDetails = async ({
 
   return (
     <>
-      <h1 className="text-xl font-semibold text-gray-900 text-center">
+      <h1 className="text-xl font-semibold text-gray-900 text-center dark:text-white">
         {project_name} Tasks
       </h1>
       <div className="flex">
@@ -40,7 +40,9 @@ const ProjectDetails = async ({
             taskLists.data.length === 0 ? (
               <p>No tasks found</p>
             ) : (
-              <Table tasks={taskLists.data} users={users} />
+              <>
+                <Table tasks={taskLists.data} users={users} />
+              </>
             )
           ) : (
             "Loading"

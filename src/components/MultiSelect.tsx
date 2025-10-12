@@ -43,7 +43,7 @@ const MultiSelect = ({
         <Button
           variant="outline"
           role="combobox"
-          className="w-[300px] justify-between"
+          className="w-full justify-between"
         >
           {selected.length > 0
             ? data
